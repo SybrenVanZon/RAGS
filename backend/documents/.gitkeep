@@ -1,0 +1,3 @@
+# Deze map is bedoeld voor documenten die geïndexeerd moeten worden
+# Plaats hier je .txt, .md of .pdf bestanden
+# Voer daarna het indexeer script uit: npm run index-docs

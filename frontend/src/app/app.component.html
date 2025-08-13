@@ -1,0 +1,103 @@
+<mat-toolbar color="primary">
+  <mat-icon>search</mat-icon>
+  <span class="ml-8">{{ title }}</span>
+  <span class="spacer"></span>
+  <mat-icon>help_outline</mat-icon>
+</mat-toolbar>
+
+<div class="container">
+  <div class="main-content">
+    <!-- Header Section -->
+    <mat-card class="header-card">
+      <mat-card-content>
+        <h1 class="text-center">Welkom bij het RAG Systeem</h1>
+        <p class="text-center subtitle">
+          Stel een vraag en krijg antwoorden op basis van geïndexeerde documenten
+        </p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Query Section -->
+    <mat-card class="query-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>question_answer</mat-icon>
+          Stel uw vraag
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <app-query 
+          (querySubmitted)="onQuerySubmitted($event)"
+          (responseReceived)="onResponseReceived($event)"
+          (error)="onError()"
+          [isLoading]="isLoading">
+        </app-query>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Loading Section -->
+    <mat-card *ngIf="isLoading" class="loading-card">
+      <mat-card-content>
+        <div class="loading-spinner">
+          <mat-spinner diameter="40"></mat-spinner>
+          <span class="loading-text">Bezig met zoeken en antwoord genereren...</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Response Section -->
+    <div *ngIf="currentResponse && !isLoading">
+      <app-response [response]="currentResponse"></app-response>
+    </div>
+
+    <!-- Instructions Section -->
+    <mat-card class="instructions-card" *ngIf="!currentResponse && !isLoading">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>info</mat-icon>
+          Hoe werkt het?
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="instructions">
+          <div class="instruction-step">
+            <mat-icon class="step-icon">upload_file</mat-icon>
+            <div class="step-content">
+              <h3>1. Documenten indexeren</h3>
+              <p>Plaats uw documenten (.txt, .md, .pdf) in de backend/documents map en voer het indexeer script uit.</p>
+            </div>
+          </div>
+          
+          <mat-divider></mat-divider>
+          
+          <div class="instruction-step">
+            <mat-icon class="step-icon">search</mat-icon>
+            <div class="step-content">
+              <h3>2. Vraag stellen</h3>
+              <p>Typ uw vraag in het invoerveld hierboven en klik op "Verstuur".</p>
+            </div>
+          </div>
+          
+          <mat-divider></mat-divider>
+          
+          <div class="instruction-step">
+            <mat-icon class="step-icon">psychology</mat-icon>
+            <div class="step-content">
+              <h3>3. AI antwoord ontvangen</h3>
+              <p>Het systeem zoekt relevante informatie en genereert een antwoord op basis van uw documenten.</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p class="text-center">
+      <mat-icon>code</mat-icon>
+      RAG System - Powered by Angular & Node.js
+    </p>
+  </div>
+</footer>

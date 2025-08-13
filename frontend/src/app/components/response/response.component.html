@@ -1,0 +1,104 @@
+<mat-card class="response-card" *ngIf="response">
+  <!-- Response Header -->
+  <mat-card-header class="response-header">
+    <mat-card-title>
+      <mat-icon class="response-icon">psychology</mat-icon>
+      AI Antwoord
+    </mat-card-title>
+    <mat-card-subtitle>
+      <div class="response-meta">
+        <span class="timestamp">
+          <mat-icon>schedule</mat-icon>
+          {{ responseTime }}
+        </span>
+        <span class="context-indicator" [class.has-context]="hasContext">
+          <mat-icon>{{ hasContext ? 'check_circle' : 'info' }}</mat-icon>
+          {{ hasContext ? 'Context gevonden' : 'Geen context' }}
+        </span>
+      </div>
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <!-- Original Question -->
+    <div class="question-section">
+      <h4 class="section-title">
+        <mat-icon>help_outline</mat-icon>
+        Uw vraag
+      </h4>
+      <div class="question-text">
+        {{ response.question }}
+      </div>
+    </div>
+
+    <mat-divider class="section-divider"></mat-divider>
+
+    <!-- AI Answer -->
+    <div class="answer-section">
+      <h4 class="section-title">
+        <mat-icon>smart_toy</mat-icon>
+        Antwoord
+      </h4>
+      <div class="answer-text" [innerHTML]="formattedAnswer"></div>
+    </div>
+
+    <!-- Context Information -->
+    <div class="context-section" *ngIf="hasContext">
+      <mat-divider class="section-divider"></mat-divider>
+      <div class="context-info">
+        <mat-icon class="context-icon">library_books</mat-icon>
+        <span class="context-text">
+          Dit antwoord is gebaseerd op informatie uit uw geïndexeerde documenten.
+        </span>
+      </div>
+    </div>
+
+    <!-- No Context Warning -->
+    <div class="no-context-section" *ngIf="!hasContext">
+      <mat-divider class="section-divider"></mat-divider>
+      <div class="warning-info">
+        <mat-icon class="warning-icon">warning</mat-icon>
+        <div class="warning-content">
+          <span class="warning-text">
+            Geen relevante informatie gevonden in uw documenten.
+          </span>
+          <span class="warning-subtext">
+            Het antwoord is gebaseerd op algemene kennis van de AI.
+          </span>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+
+  <!-- Action Buttons -->
+  <mat-card-actions class="response-actions">
+    <button 
+      mat-button 
+      (click)="copyToClipboard()"
+      class="action-button">
+      <mat-icon>content_copy</mat-icon>
+      Kopiëren
+    </button>
+    
+    <button 
+      mat-button 
+      (click)="shareResponse()"
+      class="action-button">
+      <mat-icon>share</mat-icon>
+      Delen
+    </button>
+    
+    <span class="spacer"></span>
+    
+    <div class="quality-indicator">
+      <span class="quality-label">Kwaliteit:</span>
+      <div class="quality-bars">
+        <div class="quality-bar" [class.active]="hasContext"></div>
+        <div class="quality-bar" [class.active]="hasContext"></div>
+        <div class="quality-bar" [class.active]="hasContext"></div>
+        <div class="quality-bar" [class.active]="hasContext && response.answer.length > 100"></div>
+        <div class="quality-bar" [class.active]="hasContext && response.answer.length > 200"></div>
+      </div>
+    </div>
+  </mat-card-actions>
+</mat-card>
